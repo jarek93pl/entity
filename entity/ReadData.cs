@@ -11,7 +11,7 @@ namespace entity
 {
     public class ReadData
     {
-        
+
         public static void Main(string[] args)
         {
             ReadData r = new ReadData();
@@ -20,7 +20,7 @@ namespace entity
             Console.WriteLine("program sie skonczyl");
             Console.ReadLine();
         }
-        
+
 
         public static void ReadNames()
         {
@@ -81,7 +81,7 @@ namespace entity
 
             using var context = new DBContextMain();
             //var ts = context.Teams.Where(X => X.Name.Contains(s));
-            var ts = context.Teams.OrderBy(X => X.Name);
+            var ts = context.Teams.OrderBy(X => X.Name).ThenByDescending(X => X.CreatedTime);
             foreach (var item in ts.ToList())
             {
                 Console.WriteLine();
