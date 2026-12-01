@@ -151,8 +151,8 @@ namespace entity
         void GetAllTeams()
         {
             var context = new DBContextMain();
-
-            foreach (var item in context.Teams)
+            int[] ids = new int[] { 1, 2, 3 };
+            foreach (var item in context.Teams.Where(x => ids.Contains(x.ID)))
             {
                 Console.WriteLine(item.Name);
             }
