@@ -17,7 +17,7 @@ namespace entity
             Console.ReadLine();
         }
         */
-        
+
         public static void InsertPersonFor1()
         {
             Console.WriteLine("podaj nazwe osoboy");
@@ -27,6 +27,13 @@ namespace entity
             context.Playeres.Add(new Player() { Name = name, CreatedTime = DateTime.Now, team = context.Teams.Find(1) });
             Console.WriteLine(context.ChangeTracker.DebugView.LongView);
             context.SaveChanges();
+        }
+
+        public static void ShowTracking()
+        {
+            using var context = new DBContextMain();
+            context.ChangeTracker.Entries().ToList().ForEach(X => Console.WriteLine(X.Entity.GetType().Name + ">>" + X.State));
+
         }
         public static void ShowTeamWithPerson()
         {
