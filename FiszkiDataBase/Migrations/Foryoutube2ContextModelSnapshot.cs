@@ -200,6 +200,23 @@ namespace FiszkiDataBase.Migrations
                     b.ToTable("File", (string)null);
                 });
 
+            modelBuilder.Entity("FiszkiDataBase.NextFiche", b =>
+                {
+                    b.Property<int?>("IdFiche")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IdTeachSet")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("LimitTimeSek")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TypeAnswer")
+                        .HasColumnType("int");
+
+                    b.ToTable("NextFiche");
+                });
+
             modelBuilder.Entity("FiszkiDataBase.SetsFiche", b =>
                 {
                     b.Property<int>("Id")
