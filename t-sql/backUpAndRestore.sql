@@ -7,3 +7,8 @@ RESTORE DATABASE [foryoutube2] FROM  DISK = N'E:\OneDrive\Pulpit\SQLTestDB.bak' 
 GO
 
 
+BACKUP DATABASE [foryoutube2] TO  DISK = N'E:\OneDrive\Pulpit\SQLTestDB.bak' WITH  DIFFERENTIAL , NOFORMAT, NOINIT,  NAME = N'foryoutube2-Full Database Backup', SKIP, NOREWIND, NOUNLOAD,  STATS = 10
+GO
+BACKUP LOG [foryoutube2] TO  DISK = N'E:\OneDrive\Pulpit\SQLTestDB.bak' WITH NOFORMAT, NOINIT,  NAME = N'foryoutube2-Full Database Backup', SKIP, NOREWIND, NOUNLOAD,  STATS = 10
+GO
+# you can restore in all moment
