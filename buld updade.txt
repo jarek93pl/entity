@@ -1,0 +1,7 @@
+context.ChangeTracker.Clear();
+
+
+await context.Blogs
+.Where(b => b.Rating == 1)
+.ExecuteUpdateAsync(updates => updates.SetProperty(p => b.IsActive, false));
+-delete
