@@ -1,0 +1,7 @@
+modelBuilder.Entity<Customer>().Property(c => c.Name)
+    .UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
+
+    var customers = await context.Customers
+    .Where(c => EF.Functions.Collate(c.Name, "SQL_Latin1_General_CP1_CS_AS") == "John")
+    .ToListAsync();
