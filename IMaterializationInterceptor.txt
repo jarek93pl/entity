@@ -1,0 +1,15 @@
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+=> optionsBuilder.AddInterceptors(new LoggerInjectionInterceptor());
+
+public class LoggerInjectionInterceptor : IMaterializationInterceptor
+{
+public object InitializedInstance(MaterializationInterceptionData materializationData, object instance)
+
+if (instance is Pizza pizza)
+
+var loggerFactory = materializationData.Context.GetService<ILoggerFactory>();
+pizza.Logger = loggerFactory.CreateLpgger("ContosoPizzal);
+
+return instance;
+}
+}
