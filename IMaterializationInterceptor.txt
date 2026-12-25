@@ -13,3 +13,5 @@ pizza.Logger = loggerFactory.CreateLpgger("ContosoPizzal);
 return instance;
 }
 }
+
+//return InterceptionResult<object>.SuppressWithResult(topping);

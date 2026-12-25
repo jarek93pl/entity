@@ -1,0 +1,36 @@
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+optionsBuilder.AddInterceptors(new AuditLoggingInterceptor());
+base.OnConfiguring(optionsBuilder);
+}
+
+public class AuditLoggingInterceptor : SaveChangesInterceptor
+{
+public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
+DbContextEventData eventData,
+InterceptionResult<int> result,
+CancellationToken cancellationToken = default)
+{
+var context = eventData.Context;
+if (context != null)
+{
+var utcNow = DateTime.UtcNow;
+var entries = context.ChangeTracker.Entries()
+.Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);
+
+foreach (var entry in entries)
+{
+if (entry.Entity is IAuditable auditable)
+{
+if (entry.State == EntityState.Added)
+auditable.CreatedOnUtc = utcNow;
+
+if (entry.State == EntityState.Modified)
+auditable.ModifiedOnUtc = utcNow;
+}
+}
+}
+
+return base.SavingChangesAsync(eventData, result, cancellationToken);
+}
+}
