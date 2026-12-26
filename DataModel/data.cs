@@ -22,7 +22,7 @@ namespace DataModel
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
+        {//((Microsoft.EntityFrameworkCore.Metadata.Internal.Model)modelBuilder.Model).DebugView.LongView
             modelBuilder.Entity<Team>().HasData(
                 new Team()
                 {
