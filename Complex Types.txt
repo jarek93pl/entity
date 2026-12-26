@@ -1,0 +1,25 @@
+[ComplexType]
+public record Address
+{
+    public required string Line1 { get; init; }
+    public string? Line2 { get; init; }
+    public required string City { get; init; }
+    public required string Country { get; init; }
+    public required string PostCode { get; init; }
+}
+
+modelBuilder.Entity<Place>()
+    .ComplexProperty(p => p.Location, b => b.HasDiscriminator());
+
+    modelBuilder.Entity<Wholesaler>()
+    .ComplexCollection(w => w.Warehouses, b => b.ToJson());
+
+    var entry = context
+.Entry(customersWithNumber.First())
+.ComplexProperty(e => e.Contact)
+.ComplexProperty(e => e.MobilePhone)
+.Property(e => e.CountryCode)
+.IsModified = true;
+
+await context.SaveChangesAsync(
+I
