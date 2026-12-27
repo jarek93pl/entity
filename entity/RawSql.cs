@@ -13,6 +13,14 @@ namespace entity
 {
     public class RawSql
     {
+        public static void Main(string[] args)
+        {
+            RawSql r = new RawSql();
+            Console.WriteLine("program started");
+            r.UseSql();
+            Console.WriteLine("program sie skonczyl");
+            Console.ReadLine();
+        }
         /*
         public static void Main(string[] args)
         {
@@ -28,7 +36,14 @@ namespace entity
             Foryoutube2Context foryoutube = new Foryoutube2Context();
             var z = foryoutube.TeachSetsFiches.ToList();
             var blogNames = foryoutube.NextFiche.FromSqlRaw("NextFicheToTeach 10").ToList().First();// property are very inportnet, need add entity 
+                                                                                                    // now unity chex index
+                                                                                                    //you can do things after inject
+            /*SELECT
+            FROM Customers
+            WHERE City = @p0
+            */
             Console.WriteLine($"IdTeachSet {blogNames.IdTeachSet} idfich {blogNames.IdFiche}");
+
 
         }
         public void UseSqlDataBase()
