@@ -7,3 +7,23 @@ services.AddDbContextPool{ChinookContext>(c => c.UseSqlServer(ConnectionString))
 
 var explicitQuery = EF.CompileQuery((ChinookContext context, int id)
 => _context.Albums.FirstOrDefault(a => a.Id == id));
+
+
+        #region CreatePool
+        var options = new DbContextOptionsBuilder<SomeDbContext>()
+            .EnableSensitiveDataLogging()
+            .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=EFCoreSample;ConnectRetryCount=0")
+            .Options;
+
+        var factory = new PooledDbContextFactory<SomeDbContext>(options);
+        #endregion
+
+        #region UsePool
+        for (var i = 0; i < 2; i++)
+        {
+            using var context1 = factory.CreateDbContext();
+            Console.WriteLine($"Created DbContext with ID {context1.ContextId}");
+
+            using var context2 = factory.CreateDbContext();
+            Console.WriteLine($"Created DbContext with ID {context2.ContextId}");
+        }
