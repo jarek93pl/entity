@@ -6,3 +6,28 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
             ownedNavigationBuilder.OwnsOne(contactDetails => contactDetails.Address);
         });
 }
+
+modelBuilder
+.Entity<Customer>()
+.OwnsOne(customer => customer.Contact)
+.ToJson();
+
+modelBuilder.Entity<Customer>()
+.Property(c => c.ComputedJsonCountry)
+.HasComputedColumnSql("JSON_VALUE(Contact, '$.Address. Country' )");
+
+modelBuilder.Entity<Customer>()
+.HasIndex(c => c.ComputedJsonCountry);
+
+CREATE JSON INDEX json_content_index
+ON docs(content)
+FOR ('$.a', '$.b')
+WITH (FILLFACTOR = 80);
+
+
+CREATE TABLE docs (
+   id INT PRIMARY KEY,
+   content JSON
+);
+CREATE JSON INDEX json_content_index
+ON docs(content);
