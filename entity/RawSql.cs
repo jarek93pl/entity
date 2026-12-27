@@ -47,7 +47,7 @@ namespace entity
 
         }
         public void UseSqlDataBase()
-        {
+        {//SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM sqlite_master WHERE type = 'table' AND name = 'Blogs'")
             var formattableString = FormattableStringFactory.Create("NextFicheToTeach 10");
 
             Foryoutube2Context foryoutube = new Foryoutube2Context();
