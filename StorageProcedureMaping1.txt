@@ -1,0 +1,55 @@
+modelBuilder.Entity<Person>()
+    .InsertUsingStoredProcedure(
+        "People_Insert",
+        storedProcedureBuilder =>
+        {
+            storedProcedureBuilder.HasParameter(a => a.Name);
+            storedProcedureBuilder.HasResultColumn(a => a.Id);
+        })
+    .UpdateUsingStoredProcedure(
+        "People_Update",
+        storedProcedureBuilder =>
+        {
+            storedProcedureBuilder.HasOriginalValueParameter(person => person.Id);
+            storedProcedureBuilder.HasOriginalValueParameter(person => person.Name);
+            storedProcedureBuilder.HasParameter(person => person.Name);
+            storedProcedureBuilder.HasRowsAffectedResultColumn();
+        })
+    .DeleteUsingStoredProcedure(
+        "People_Delete",
+        storedProcedureBuilder =>
+        {
+            storedProcedureBuilder.HasOriginalValueParameter(person => person.Id);
+            storedProcedureBuilder.HasOriginalValueParameter(person => person.Name);
+            storedProcedureBuilder.HasRowsAffectedResultColumn();
+        });
+
+CREATE PROCEDURE [dbo].[People_Insert]
+    @Name [nvarchar](max)
+AS
+BEGIN
+      INSERT INTO [People] ([Name])
+      OUTPUT INSERTED.[Id]
+      VALUES (@Name);
+END
+
+CREATE PROCEDURE [dbo].[People_Delete]
+    @Id [int],
+    @Name_Original [nvarchar](max)
+AS
+BEGIN
+    DELETE FROM [People]
+    OUTPUT 1
+    WHERE [Id] = @Id AND [Name] = @Name_Original;
+END
+
+CREATE PROCEDURE [dbo].[People_Update]
+    @Id [int],
+    @Name_Original [nvarchar](max),
+    @Name [nvarchar](max)
+AS
+BEGIN
+    UPDATE [People] SET [Name] = @Name
+    WHERE [Id] = @Id AND [Name] = @Name_Original
+    SELECT @@ROWCOUNT
+END
