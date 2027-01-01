@@ -1,6 +1,7 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using System;
 using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
 
 namespace FiszkiDataBase;
 
@@ -223,7 +224,27 @@ public partial class Foryoutube2Context : DbContext
 
         OnModelCreatingPartial(modelBuilder);
     }
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        /*
+        configurationBuilder
+        .Properties<Currency>()
+        .HaveConversion<CurrencyConverter>();
+        #endregion
 
+        configurationBuilder
+        DefaultTypeMapping<Currency>()
+        .HasConversion<CurrencyConverter>();
+        */
+        configurationBuilder
+        .Properties<string>()
+        .AreUnicode(false).
+        HaveMaxLength(1024);
+
+        configurationBuilder
+        .IgnoreAny(typeof(IList<>));
+
+    }
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
-    
+
 }
