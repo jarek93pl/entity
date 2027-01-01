@@ -1,0 +1,6 @@
+C®
+
+modelBuilder.Entity<Animal>();UseTphMappingStrategy();
+modelBuilder.Entity<Animal>().UseTptMappingStrategy();
+
+modelBuilder.Entity<Animal>().UseTpcMappingStrategy();

@@ -17,6 +17,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		ConectionStringDescribe.txt = ConectionStringDescribe.txt
 		Json.txt = Json.txt
 		KeysetPaginate.txt = KeysetPaginate.txt
+		TPHTPC.txt = TPHTPC.txt
 		uselazyloadingproxies.txt = uselazyloadingproxies.txt
 	EndProjectSection
 EndProject
